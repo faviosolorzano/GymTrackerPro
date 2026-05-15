@@ -19,7 +19,7 @@ fun RegistroScreen(navController: NavController, usuarioDao: UsuarioDao) {
     var password by remember { mutableStateOf("") }
     var nombreCompleto by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-    var edad by remember { mutableStateOf("") }
+    var edad by remember { mutableStateOf(0) }
     var error by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
@@ -65,12 +65,12 @@ fun RegistroScreen(navController: NavController, usuarioDao: UsuarioDao) {
         Spacer(modifier = Modifier.height(8.dp))
 
         OutlinedTextField(
-            value = edad,
-            onValueChange = { edad = it },
+            value = edad.toString(),
+            onValueChange = { edad = it.toIntOrNull() ?: 0 },
             label = { Text("Edad") },
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(8.dp))
+
 
         if (error.isNotEmpty()) {
             Text(error, color = MaterialTheme.colorScheme.error)
@@ -79,7 +79,7 @@ fun RegistroScreen(navController: NavController, usuarioDao: UsuarioDao) {
 
         Button(
             onClick = {
-                if (nombreUsuario.isEmpty() || password.isEmpty() || nombreCompleto.isEmpty() || email.isEmpty() || edad.isEmpty()) {
+                if (nombreUsuario.isEmpty() || password.isEmpty() || nombreCompleto.isEmpty() || email.isEmpty() || edad == 0) {
                     error = "Completa todos los campos"
                 } else if (!email.contains("@")) {
                     error = "Email no valido"
@@ -90,7 +90,7 @@ fun RegistroScreen(navController: NavController, usuarioDao: UsuarioDao) {
                             password = password,
                             nombreCompleto = nombreCompleto,
                             email = email,
-                            edad = edad.toIntOrNull() ?: 0,
+                            edad = edad,
                             fechaRegistro = LocalDate.now().toString()
                         )
                         usuarioDao.insertar(nuevo)

@@ -20,6 +20,7 @@ fun LoginScreen(navController: NavController, usuarioDao: UsuarioDao) {
     var error by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
+
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,

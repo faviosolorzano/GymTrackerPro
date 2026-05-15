@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
@@ -17,6 +18,7 @@ import com.example.gymtrackerpro.database.RutinaDao
 import com.example.gymtrackerpro.model.Rutina
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListaRutinasScreen(navController: NavController, rutinaDao: RutinaDao, usuarioId: Int) {
     var rutinas by remember { mutableStateOf(listOf<Rutina>()) }
@@ -29,6 +31,16 @@ fun ListaRutinasScreen(navController: NavController, rutinaDao: RutinaDao, usuar
     }
 
     Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Mis Rutinas") },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
+                    }
+                }
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = { navController.navigate("agregarRutina/$usuarioId") }) {
                 Icon(Icons.Default.Add, contentDescription = "Agregar")
@@ -36,9 +48,6 @@ fun ListaRutinasScreen(navController: NavController, rutinaDao: RutinaDao, usuar
         }
     ) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp)) {
-            Text("Mis Rutinas", style = MaterialTheme.typography.headlineSmall)
-            Spacer(modifier = Modifier.height(16.dp))
-
             if (rutinas.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text("No tienes rutinas aun")
@@ -88,14 +97,10 @@ fun ListaRutinasScreen(navController: NavController, rutinaDao: RutinaDao, usuar
                         rutinas = rutinaDao.listarPorUsuario(usuarioId)
                         mostrarDialogo = false
                     }
-                }) {
-                    Text("Eliminar")
-                }
+                }) { Text("Eliminar") }
             },
             dismissButton = {
-                TextButton(onClick = { mostrarDialogo = false }) {
-                    Text("Cancelar")
-                }
+                TextButton(onClick = { mostrarDialogo = false }) { Text("Cancelar") }
             }
         )
     }

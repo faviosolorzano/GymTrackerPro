@@ -14,4 +14,5 @@ interface UsuarioDao {
 
     @Query("SELECT * FROM Usuario WHERE id = :id LIMIT 1")
     suspend fun buscarPorId(id: Int): Usuario?
+
 }

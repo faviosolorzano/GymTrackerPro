@@ -74,7 +74,7 @@ fun MenuPrincipalScreen(navController: NavController, usuarioId: Int) {
                     onClick = { navController.navigate("listaRutinas/$usuarioId") },
                     modifier = Modifier.fillMaxWidth().height(56.dp)
                 ) {
-                    Text("💪 Mis Rutinas")
+                    Text("Mis Rutinas")
                 }
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -82,7 +82,7 @@ fun MenuPrincipalScreen(navController: NavController, usuarioId: Int) {
                     onClick = { navController.navigate("agregarRutina/$usuarioId") },
                     modifier = Modifier.fillMaxWidth().height(56.dp)
                 ) {
-                    Text("➕ Agregar Rutina")
+                    Text("Agregar Rutina")
                 }
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -90,7 +90,7 @@ fun MenuPrincipalScreen(navController: NavController, usuarioId: Int) {
                     onClick = { navController.navigate("perfil/$usuarioId") },
                     modifier = Modifier.fillMaxWidth().height(56.dp)
                 ) {
-                    Text("👤 Mi Perfil")
+                    Text("Mi Perfil")
                 }
             }
         }
